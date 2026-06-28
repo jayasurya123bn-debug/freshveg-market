@@ -3,10 +3,11 @@
 A complete, production-ready website for a premium vegetable market with online selling and billing functionality using Node.js, Express, and Stripe.
 
 ## Features
-- **Modern UI**: A sleek, dark-mode design with glassmorphism and smooth micro-animations.
-- **Shopping Cart**: Real-time cart management system.
-- **Stripe Checkout**: Secure payment processing via Stripe Checkout.
-- **Responsive**: Fully responsive design for mobile and desktop.
+- **Database Backend**: Powered by SQLite for robust order and product management.
+- **Admin Control Dashboard**: A dedicated portal (`/admin.html`) to manage inventory and view incoming orders.
+- **Flutter Mobile SDK**: Includes a complete Flutter app (`mobile_app/`) with a ready-to-use API Service connecting to the backend.
+- **Modern Web UI**: A sleek, dark-mode design with glassmorphism for the web storefront.
+- **Shopping Cart & Stripe Checkout**: Real-time cart management system with secure payment processing.
 
 ## Local Setup Workflow
 
@@ -29,17 +30,28 @@ STRIPE_PUBLISHABLE_KEY=pk_test_...
 CLIENT_URL=http://localhost:3000
 PORT=3000
 ```
-> **Note**: While in test mode, use the keys starting with `sk_test_` and `pk_test_`.
 
-### 4. Start the Server
+### 4. Database Setup
+The SQLite database (`database.sqlite`) will be automatically created and seeded with default products the first time you start the server!
+
+### 5. Start the Server
 Run the following command to start the Express backend:
 ```bash
 npm start
 ```
 (Alternatively, use `npm run dev` if you have `nodemon` installed).
 
-### 5. View the App
-Open your browser and navigate to `http://localhost:3000`. You can browse products, add them to your cart, and click Checkout to see the Stripe integration in action!
+### 6. View the Store and Admin Dashboard
+- **Web Store**: Navigate to `http://localhost:3000` to browse products.
+- **Admin Dashboard**: Navigate to `http://localhost:3000/admin.html` to manage your products and view live orders.
+
+### 7. Run the Flutter Mobile App
+If you have the Flutter SDK installed:
+```bash
+cd mobile_app
+flutter run
+```
+The mobile app will automatically fetch products from the Node backend and allow you to place orders directly from your phone!
 
 ---
 
