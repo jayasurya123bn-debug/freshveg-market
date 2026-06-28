@@ -41,7 +41,7 @@ function renderProducts() {
                 <p>${product.description}</p>
             </div>
             <div class="product-action">
-                <div class="price">$${product.price.toFixed(2)}</div>
+                <div class="price">₹${product.price.toFixed(2)}</div>
                 <button class="add-to-cart-btn" onclick="addToCart('${product.id}')">Add to Cart</button>
             </div>
         `;
@@ -107,7 +107,7 @@ function updateCartUI() {
                 </div>
                 <div class="cart-item-details">
                     <div class="cart-item-title">${item.name}</div>
-                    <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                    <div class="cart-item-price">₹${(item.price * item.quantity).toFixed(2)}</div>
                 </div>
                 <div class="cart-item-controls">
                     <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
@@ -122,7 +122,7 @@ function updateCartUI() {
 
     // Update Total
     const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    totalPriceElement.textContent = `$${total.toFixed(2)}`;
+    totalPriceElement.textContent = `₹${total.toFixed(2)}`;
 }
 
 // Sidebar Toggle

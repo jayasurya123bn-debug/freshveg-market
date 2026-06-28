@@ -1,3 +1,13 @@
+// Auth Check
+if (!localStorage.getItem('adminToken')) {
+    window.location.href = '/login.html';
+}
+
+function logout() {
+    localStorage.removeItem('adminToken');
+    window.location.href = '/login.html';
+}
+
 function showTab(tabId) {
     document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.sidebar li').forEach(t => t.classList.remove('active'));
@@ -25,7 +35,7 @@ async function loadOrders() {
                 <td>#${order.id.slice(-6)}</td>
                 <td>${order.customer_name}</td>
                 <td>${itemsList}</td>
-                <td>$${order.total_price.toFixed(2)}</td>
+                <td>₹${order.total_price.toFixed(2)}</td>
                 <td><span style="background:#fef08a; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">${order.status}</span></td>
                 <td>${new Date(order.created_at).toLocaleString()}</td>
             `;
@@ -50,7 +60,7 @@ async function loadProducts() {
             tr.innerHTML = `
                 <td><img src="${p.image}" class="img-thumb" onerror="this.src='https://via.placeholder.com/40'"></td>
                 <td>${p.name}</td>
-                <td>$${p.price.toFixed(2)}</td>
+                <td>₹${p.price.toFixed(2)}</td>
                 <td><button class="btn-danger" onclick="deleteProduct('${p.id}')">Delete</button></td>
             `;
             tbody.appendChild(tr);

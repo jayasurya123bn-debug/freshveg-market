@@ -93,7 +93,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     ...cart.map((item) => ListTile(
                       title: Text(item.product.name),
                       subtitle: Text('Qty: ${item.quantity}'),
-                      trailing: Text('\$${(item.product.price * item.quantity).toStringAsFixed(2)}'),
+                      trailing: Text('₹${(item.product.price * item.quantity).toStringAsFixed(2)}'),
                     )),
                     Padding(
                       padding: const EdgeInsets.all(16.0),
@@ -142,7 +142,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                       padding: const EdgeInsets.all(8.0),
                       child: Text(product.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                     ),
-                    Text('\$${product.price.toStringAsFixed(2)}'),
+                    Text('₹${product.price.toStringAsFixed(2)}'),
                     ElevatedButton(
                       onPressed: () => addToCart(product),
                       child: const Text('Add'),

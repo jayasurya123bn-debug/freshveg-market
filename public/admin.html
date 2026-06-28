@@ -14,6 +14,7 @@
             <li class="active" onclick="showTab('orders')">📦 Orders</li>
             <li onclick="showTab('products')">🥬 Products</li>
         </ul>
+        <li style="margin-bottom:1rem; cursor:pointer;" onclick="logout()">🚪 Logout</li>
         <a href="/" class="back-link">← Back to Store</a>
     </div>
 
@@ -52,7 +53,7 @@
                         <input type="text" id="pName" required placeholder="e.g. Fresh Apple">
                     </div>
                     <div class="form-group">
-                        <label>Price ($)</label>
+                        <label>Price (₹)</label>
                         <input type="number" step="0.01" id="pPrice" required placeholder="0.00">
                     </div>
                     <div class="form-group">

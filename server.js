@@ -13,6 +13,16 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// --- API: Admin Auth ---
+app.post('/api/admin/login', (req, res) => {
+    const { password } = req.body;
+    if (password === (process.env.ADMIN_PASSWORD || 'admin123')) {
+        res.json({ token: 'freshveg_auth_token_123' });
+    } else {
+        res.status(401).json({ error: 'Invalid password' });
+    }
+});
+
 // --- API: Products ---
 app.get('/api/products', (req, res) => {
     db.all('SELECT * FROM products', [], (err, rows) => {
@@ -82,7 +92,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
           const product = products.find(p => p.id === item.id);
           return {
             price_data: {
-              currency: 'usd',
+              currency: 'inr',
               product_data: { name: product ? product.name : 'Unknown Product' },
               unit_amount: Math.round((product ? product.price : 0) * 100),
             },

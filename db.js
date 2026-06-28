@@ -40,10 +40,10 @@ function setupDatabase() {
         // Seed initial products
         const insertProduct = db.prepare(`INSERT INTO products (id, name, price, image, description) VALUES (?, ?, ?, ?, ?)`);
         
-        insertProduct.run('1', 'Fresh Tomatoes', 3.99, 'assets/tomato.png', 'Organic red tomatoes');
-        insertProduct.run('2', 'Crunchy Carrots', 2.49, 'assets/carrot.png', 'Fresh farm carrots');
-        insertProduct.run('3', 'Green Broccoli', 4.50, 'assets/broccoli.png', 'Crisp green broccoli');
-        insertProduct.run('4', 'Red Bell Pepper', 1.99, 'assets/bell_pepper.png', 'Sweet red bell peppers');
+        insertProduct.run('1', 'Fresh Tomatoes', 150.00, 'assets/tomato.png', 'Organic red tomatoes');
+        insertProduct.run('2', 'Crunchy Carrots', 80.00, 'assets/carrot.png', 'Fresh farm carrots');
+        insertProduct.run('3', 'Green Broccoli', 200.00, 'assets/broccoli.png', 'Crisp green broccoli');
+        insertProduct.run('4', 'Red Bell Pepper', 60.00, 'assets/bell_pepper.png', 'Sweet red bell peppers');
         
         insertProduct.finalize();
         console.log('Database initialized with default products.');
