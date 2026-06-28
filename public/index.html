@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshVeg Market - Premium Online Vegetables</title>
+    <meta name="description" content="Buy the freshest premium vegetables online with fast delivery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <header>
+        <div class="logo">
+            <h1>FreshVeg<span>.</span></h1>
+        </div>
+        <nav>
+            <button id="cartBtn" class="cart-btn">
+                <span class="cart-icon">🛒</span> Cart 
+                <span id="cartCount" class="cart-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Farm Fresh to Your Door</h2>
+            <p>Experience the highest quality organic vegetables, handpicked and delivered right to you.</p>
+        </section>
+
+        <section id="products-section" class="products-grid">
+            <!-- Products will be injected here via JS -->
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCart" class="close-btn">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- Cart items will be injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="totalPrice">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">Checkout Securely with Stripe</button>
+        </div>
+    </div>
+    
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
